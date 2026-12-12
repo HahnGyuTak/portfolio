@@ -78,7 +78,7 @@ function Authors({ names, highlight, lang }: { names: string; highlight: string;
 }
 
 export function PublicationsV2({ language, data }: SectionProps) {
-  const { submission, publication } = data;
+  const { submission, publication, patent } = data;
   const publicationDate = publication.date.replace(".", "-");
 
   return (
@@ -115,6 +115,23 @@ export function PublicationsV2({ language, data }: SectionProps) {
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
+          </div>
+        </article>
+      </div>
+      <h2 className="v2-section-heading" id="patents">Patents</h2>
+      <div className="v2-citations">
+        <article className="v2-citation" aria-labelledby="patent-title">
+          <span className="v2-publication-year">{patent.date.slice(0, 4)}</span>
+          <div>
+            <p className="v2-venue">
+              {patent.jurisdiction}
+              <span className="v2-review-state">{patent.status}</span>
+            </p>
+            <h3 className="v2-published-title" id="patent-title">{patent.title}</h3>
+            <p className="v2-authors">{patent.role}</p>
+            <p className="v2-publication-meta">
+              <time dateTime={patent.date.replaceAll(".", "-")}>{patent.date}</time>
+            </p>
           </div>
         </article>
       </div>

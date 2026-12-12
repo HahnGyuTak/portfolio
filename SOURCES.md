@@ -18,7 +18,8 @@
 | --- | --- |
 | NAVER AI RUSH 2023 | [네이버클라우드 공식 프로그램 소개](https://navercorp.com/media/pressReleasesDetail?seq=2425), 세종AI대왕 팀 최종 결과보고서(2023.09.05 OT, 2023.12.01 최종 과제 제출), 본인 CV의 프로젝트 주도 기록 |
 | NeaTree | [앱 소스·README](https://github.com/HahnGyuTak/NeaTree), [합성 사례 API 검증](https://github.com/HahnGyuTak/NeaTree/blob/main/docs/API_VALIDATION.md), [macOS 개발 미리보기](https://github.com/HahnGyuTak/NeaTree/releases/tag/v0.1.0-b24) |
-| Corsair King | [iPhone·iPad 정식판](https://apps.apple.com/kr/app/corsair-king/id6826480808), [Android APK·iOS 테스트 배포 안내](https://github.com/HahnGyuTak/CorsairKing-downloads) |
+| Corsair King | [App Store](https://apps.apple.com/kr/app/corsair-king/id6826480808), [Google Play](https://play.google.com/store/apps/details?id=dev.skullking.friends), 게임 모드별 개발 검증 기록 |
+| 유배지 매치 | [배포 주소](https://exile-match.duckdns.org/), 본인 프로젝트의 개발 문서와 모바일 화면 2종. 500개 연결은 실제 동시 이용자 수와 별개인 배포 전 부하 시험 수치입니다. |
 | GPU Monitor | [앱 소스·README](https://github.com/HahnGyuTak/gpu-monitor), [Apple Silicon 릴리스](https://github.com/HahnGyuTak/gpu-monitor/releases/latest) |
 | Conference Countdown | [앱 소스·README](https://github.com/HahnGyuTak/conference-countdown), [Apple Silicon 릴리스](https://github.com/HahnGyuTak/conference-countdown/releases/latest) |
 | MLLM Image Edit | [모델 통합·추론 코드](https://github.com/HahnGyuTak/DL-project), [공개 웹 UI](https://model-dock.pages.dev/chatbot) |
@@ -74,6 +75,13 @@ PromptStyler는 본인 요청에 따라 공개 프로젝트 카드·상세와 �
 - 4쪽 최종결과물: 원본만 쓰는 기본 모델과 원본+증강 모델이 같은 목표 목소리를 사용하는 실험 구성. 모델 결과 확인을 기재하되, 수치 평가·개선율은 주장하지 않았습니다.
 - Asyrp 기반 guide 제안은 보고서상 다른 AI 팀원 역할입니다. 서버·API·iOS 구축도 각 담당자의 작업이므로 개인 기여로 귀속하지 않고 최종 프로그램 완성은 팀 성과로 구분했습니다.
 - 전체 활동 기간은 CV의 2023.07–12를 유지합니다. 최종보고서의 창의학기제 학습 기간은 2023.09.01–12.14입니다. 보고서는 본인 제공 비공개 원본으로 검토했으며 사이트에 업로드하지 않았습니다.
+
+## 2026.12.12 갱신 근거
+
+- 벽바둑 양대 스토어 설치 1만 건 이상은 개발자 제공 합산 수치입니다. 2026.11.21–12.11 KST의 온라인 완료 대국은 사람 간 3,820판과 AI 포함 10,268판입니다. 일반 Sedol 기보는 별도 집계합니다.
+- [정식판 AI 엔진과 학습 코드](https://github.com/WallBaduk-App/WallBadukAI). 48만 판은 후속 정책망 3종의 학습 대국 총합입니다. 베타 후보의 24승은 정식 Sedol과 수당 15초, 16개 초기 배치에서 선후공을 바꿔 진행한 32판 기준입니다. 서버 지연은 격리된 환경의 측정값입니다.
+- [Hugging Face](https://huggingface.co/imTak) 공개 모델 6종과 데이터셋 2종의 누적 다운로드를 각각 합산했습니다. GitHub Releases에서는 Pawfficer의 DMG·ZIP과 GPU Monitor의 ZIP 파일만 합산했습니다. 두 플랫폼 모두 고유 이용자 수를 뜻하지 않습니다.
+- 국내 특허는 출원번호통지서에서 공동발명자와 출원일을 확인했습니다. 영문 제목은 한국어 명칭을 번역했습니다. 원문·출원번호는 공개하지 않습니다.
 
 ## STABLE evidence (2026.10.22)
 

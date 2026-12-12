@@ -18,6 +18,8 @@ export type Project = {
   tags: string[];
   links: { label: string; url: string; showLabel?: boolean }[];
   metric?: { value: string; label: string };
+  highlights?: { value: string; label: string }[];
+  highlightsNote?: string;
 };
 export const getContent = (language: Language) =>
   language === "en" ? englishContent : content;
@@ -25,13 +27,14 @@ export const projectOrder = [
   "wallbaduk",
   "neatree",
   "stable",
+  "mote",
   "corsair-king",
+  "exile-match",
   "gpu-monitor",
+  "pawfficer",
   "conference-countdown",
   "mllm-image-edit",
-  "pawfficer",
   "souf",
-  "mote",
   "writenow",
   "rested",
   "diff-svc",

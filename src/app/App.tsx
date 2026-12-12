@@ -517,6 +517,16 @@ export default function App() {
                 <p>{data.publication.authors}</p>
                 <small>{t.conference}</small>
               </a>
+              <h3 className="group-title awards-title" id="patents">Patents</h3>
+              <article className="publication">
+                <div className="publication-meta">
+                  <span>{data.patent.jurisdiction}</span>
+                  <span className="project-status">{data.patent.status}</span>
+                </div>
+                <h4>{data.patent.title}</h4>
+                <p>{data.patent.role}</p>
+                <small><time dateTime={data.patent.date.replaceAll(".", "-")}>{data.patent.date}</time></small>
+              </article>
               <h3 className="group-title awards-title">Awards</h3>
               <div className="awards-list">
                 {data.awards.map(({ year, title, organization, projectId }) => (

@@ -144,6 +144,17 @@ function DialogContent({
             ))}
           </div>
         )}
+        {project.id === "exile-match" && (
+          <figure className="project-screens">
+            <div>
+              <img src="./images/exile-omok.png" width={390} height={844} loading="lazy"
+                alt={language === "ko" ? "포인트 오목에서 입찰할 세 자리를 고르는 화면" : "Selecting three positions to bid on in Point Omok"} />
+              <img src="./images/exile-hit.png" width={390} height={844} loading="lazy"
+                alt={language === "ko" ? "HIT, STAY 5인전에서 공개할 카드를 고르는 화면" : "Choosing a card to reveal in a five-player HIT, STAY round"} />
+            </div>
+            <figcaption>{language === "ko" ? "포인트 오목과 HIT, STAY의 모바일 화면" : "Point Omok and HIT, STAY on mobile"}</figcaption>
+          </figure>
+        )}
         {project.id === "neatree" && (
           <figure className="project-screens project-screens--wide">
             <a href="./images/neatree-review.webp" target="_blank" rel="noopener noreferrer"

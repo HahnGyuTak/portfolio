@@ -1,6 +1,7 @@
 import { ArrowRight, Download, ExternalLink, FileText, Trophy } from "lucide-react";
 import type { MouseEvent } from "react";
 import type { Project } from "./data";
+import { ProjectHighlights } from "./components/ProjectHighlights";
 import { copy, type Language } from "./locale";
 import "../styles/portfolio-research.css";
 
@@ -19,11 +20,6 @@ const appIconProjects = new Set([
 ]);
 
 const cardCopy: Partial<Record<string, Record<Language, string> & { tags: string[] }>> = {
-  wallbaduk: {
-    ko: "게임을 단독 개발해 3주 만에 iOS·Android에 출시했습니다. 모방학습·PPO와 탐색을 결합한 AI도 정식판에 적용했습니다.",
-    en: "I built and shipped the game solo on iOS and Android in three weeks, then released an AI that combines imitation learning, PPO, and search.",
-    tags: ["PPO", "Flutter"],
-  },
   stable: {
     ko: "시각적 근거를 활용해 추가 학습 없이 MLLM의 속성 결합을 개선했습니다.",
     en: "I used visual evidence to improve attribute binding in multimodal LLMs without additional training.",
@@ -33,11 +29,6 @@ const cardCopy: Partial<Record<string, Record<Language, string> & { tags: string
     ko: "학생 프리랜서 플랫폼을 창업하고, 피드·채팅·계약 기능의 개발과 출시 후 운영을 총괄했습니다.",
     en: "I founded a student freelance platform, led development of its feed, chat, and contracts, and managed operations after launch.",
     tags: ["Product Planning", "Startup Operations"],
-  },
-  mote: {
-    ko: "한국어 회의 음성을 화자별로 전사하고 요약을 앱에 연결했습니다.",
-    en: "I integrated Korean meeting transcription by speaker and automatic summaries into the app.",
-    tags: ["Whisper", "Speaker Diarization"],
   },
   writenow: {
     ko: "문서 샘플로 입출력 데이터를 직접 구축하고, 지정한 JSON 형식으로 응답하도록 GPT를 파인튜닝했습니다.",
@@ -74,6 +65,8 @@ const resourceBrands: Record<string, string> = {
 };
 
 const resourceLabels: Record<string, Record<Language, string>> = {
+  "/imTak/whisper_large_v3_turbo_korean_Develop": { ko: "모델", en: "Model" },
+  "/imTak": { ko: "전체", en: "Hub" },
   "/MettingApp/AI": { ko: "AI", en: "AI" },
   "/HahnGyuTak/openai-whisper-finetuning": { ko: "학습", en: "Training" },
   "/Hanium-MIRACLE/Lenfit": { ko: "자세", en: "Pose" },
@@ -191,6 +184,7 @@ function ResearchCard({
             </div>
           )}
         </div>
+        <ProjectHighlights project={project} />
         <div className="v2-card-footer">
           <ul className="v2-card-tags" aria-label={language === "ko" ? "핵심 기술" : "Focus areas"}>
             {(profile?.tags ?? project.tags).map((tag) => <li key={tag}>{tag}</li>)}

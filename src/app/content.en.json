@@ -22,14 +22,14 @@
       "subtitle": "LLM-powered file organizer for macOS",
       "period": "Nov 2026",
       "role": "macOS app development · OpenAI API integration · file movement and undo · preview distribution",
-      "summary": "I built a macOS app that proposes file names and destinations from existing folder structures and naming rules, then moves files after user review.",
-      "problem": "Sorting downloads meant cross-checking document contents against folder-specific rules. The app needed to handle ambiguous suggestions and files that changed after review before moving anything.",
+      "summary": "An LLM proposes names and folders based on document contents and existing naming patterns. The app checks for changed originals and conflicts before moving files.",
+      "problem": "Naming conventions varied by folder, and files could change between a suggestion and its approval.",
       "contributions": [
-        "I inferred candidate rules from folder structures and file-name examples, then passed approved rules and extracted content to the OpenAI Responses API for structured names, destinations, and rationales. Apple Vision OCR extended text extraction to images and scanned PDFs.",
-        "I built the SwiftUI flow for previewing files, editing suggestions, and approving or deferring batches. Before moves, the app checks for destination escapes, overwrites, and source changes. Move history supports undo.",
-        "I linked completed downloads to a review window in the menu bar and stored the user's OpenAI API key in macOS Keychain."
+        "I inferred naming rules from the folder tree and existing filenames, and used Apple Vision OCR for images and scanned PDFs.",
+        "I sent approved rules and extracted text to the OpenAI Responses API for structured names, destinations, and rationales. I built a SwiftUI inbox for edits and batch approval.",
+        "Before each move, I checked for source changes, paths outside approved folders, and filename collisions. I logged moves for undo and stored the API key in Keychain."
       ],
-      "outcome": "I verified the live API path with five synthetic cases. Three files matched their original SHA-256 hashes after moving and undoing the moves. I published the v0.1.0 b24 development preview for macOS 14 and later as DMG and ZIP assets on GitHub Releases.",
+      "outcome": "I tested rule generation and classification against the live API with five synthetic examples. After moving and restoring three files, I verified all three SHA-256 hashes against the originals and released a macOS preview.",
       "tags": [
         "SwiftUI",
         "OpenAI API",
@@ -53,22 +53,22 @@
       "nameEn": "Corsair King",
       "category": "development",
       "kicker": "MOBILE · MULTIPLAYER",
-      "status": "iOS release · Public Android testing",
-      "subtitle": "Invite-code multiplayer card game for 2–7 players",
+      "status": "Available on iOS and Android",
+      "subtitle": "Real-time multiplayer card game for 2–7 players",
       "period": "Oct 2026–",
-      "role": "Multiplayer development · gameplay and reconnection · iOS and Android distribution",
-      "summary": "I built an online game where 2–7 players join by invite code, bid on how many tricks they will win, and play their hands round by round.",
-      "problem": "Friends needed to join a room easily and see consistent bids, card plays, and round scores across devices.",
+      "role": "Game rules · Real-time server · Mobile development and release",
+      "summary": "I built a card game for 2–7 players who predict how many tricks they will win. Friends can join by link and reconnect mid-round.",
+      "problem": "Solo and team modes score tricks differently. Returning players need the correct hand and turn without disturbing the rest of the table.",
       "contributions": [
-        "I built code and barcode invites, lobbies with optional bots, and round progression and scoring for individual and team modes.",
-        "I improved connection and reconnection handling and synchronized audio cues with card dealing, flipping, and playing.",
-        "I managed App Store distribution for iPhone and iPad and public Android APK test builds."
+        "I built room entry by code, barcode, or link, and implemented bidding and round scoring for solo and team play.",
+        "I restored game state after reconnects and synchronized animations and sound with dealing, flipping, and playing cards.",
+        "I integrated target selection and wagers into server-side scoring for Wanted and Tendering, then checked gameplay on Android, iPhone, and iPad."
       ],
-      "outcome": "The iPhone and iPad app is available on the App Store. Public Android APK test builds are available via GitHub Releases.",
+      "outcome": "The game modes passed 877 automated checks and a seven-player test on an isolated server. I released the game on the App Store and Google Play.",
       "tags": [
-        "Multiplayer",
-        "Mobile Game",
-        "Release Engineering"
+        "React Native",
+        "TypeScript",
+        "Multiplayer"
       ],
       "links": [
         {
@@ -76,13 +76,36 @@
           "url": "https://apps.apple.com/kr/app/corsair-king/id6826480808"
         },
         {
-          "label": "Android test APK",
-          "url": "https://github.com/HahnGyuTak/CorsairKing-downloads/releases/latest",
-          "showLabel": true
-        },
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=dev.skullking.friends"
+        }
+      ]
+    },
+    {
+      "id": "exile-match",
+      "name": "Exile Match",
+      "nameEn": "Exile Match",
+      "category": "development",
+      "kicker": "WEB · MULTIPLAYER",
+      "subtitle": "Point Omok and HIT, STAY in one multiplayer lobby",
+      "period": "Nov 2026",
+      "role": "Game logic · Web client and real-time server · Deployment",
+      "summary": "I built a shared browser lobby for two-player Point Omok and HIT, STAY for 2–5 players.",
+      "problem": "Both games have private decisions. A refresh needed to restore the right seat and deadline without revealing another player’s choices.",
+      "contributions": [
+        "I built public rooms and code-based entry. The server resolves simultaneous bids in Point Omok and handles card selection and rankings in HIT, STAY.",
+        "I separated the information each seat can see and persisted room state and deadlines in SQLite. Players rejoin the same seat with the original deadline intact."
+      ],
+      "outcome": "Before deployment, I held 500 connections across 130 rooms and verified 3,500 responses over seven synchronized updates in a load test.",
+      "tags": [
+        "Node.js",
+        "SQLite",
+        "Multiplayer"
+      ],
+      "links": [
         {
-          "label": "TestFlight",
-          "url": "https://testflight.apple.com/join/JmGv7aXB",
+          "label": "Site · Offline",
+          "url": "https://exile-match.duckdns.org/",
           "showLabel": true
         }
       ]
@@ -96,14 +119,14 @@
       "subtitle": "Menu bar monitoring for remote GPUs and training runs",
       "period": "Sep 2026",
       "role": "macOS app development · remote GPU and training-log collection · public distribution",
-      "summary": "I built a macOS menu bar app that shows GPU usage and tmux training progress and ETAs from Linux servers over SSH.",
+      "summary": "I built a Mac menu bar monitor that reads remote GPU stats and training logs over SSH, reporting time remaining and out-of-memory errors without a server agent.",
       "problem": "Checking training status across servers required switching terminals and finding the relevant tmux session on each host.",
       "contributions": [
         "I reused existing SSH configuration to collect NVIDIA GPU utilization, VRAM, and temperature and display them in a SwiftUI and AppKit menu bar app.",
         "I parsed tqdm, step, epoch, and ETA output from tmux and let users pin a training run to the menu bar.",
         "I added notifications for OOMs, errors, and process exits and let users choose which servers to query and display."
       ],
-      "outcome": "I published an Apple Silicon macOS build on GitHub Releases. It monitors multiple Linux servers without installing an agent on the servers.",
+      "outcome": "I shipped an Apple Silicon app that combines GPU metrics and training status across Linux hosts. Its ZIP files recorded 20 downloads on GitHub Releases as of December 12, 2026.",
       "tags": [
         "SwiftUI",
         "SSH",
@@ -198,14 +221,14 @@
       "subtitle": "Floating macOS companion for shared focus sessions",
       "period": "May 2026",
       "role": "SwiftUI app and floating panels · real-time presence · macOS distribution",
-      "summary": "I built a macOS app that uses small floating characters to show when friends in an invite-only room are focusing or taking a break.",
+      "summary": "I built a floating Mac companion that shows when friends focus or take a break. The room shares live status while study history stays on each device.",
       "problem": "The app needed to make remote study feel shared without pulling attention away from work or sharing users' long-term session histories.",
       "contributions": [
         "I connected menu bar controls to a SwiftUI and AppKit floating window and added focus and break controls with timers.",
         "I used Supabase for room membership, invites, and real-time focus presence, and kept recent shared room summaries separate from personal study history.",
         "I stored personal session history on-device and surfaced daily, weekly, and per-session views."
       ],
-      "outcome": "I published DMG and ZIP builds signed with Apple Developer ID and notarized for macOS via GitHub Releases.",
+      "outcome": "I signed and notarized the macOS app with Apple Developer ID. Its DMG and ZIP files recorded 61 combined downloads on GitHub Releases as of December 12, 2026.",
       "tags": [
         "SwiftUI",
         "Supabase Realtime",
@@ -225,27 +248,23 @@
       "nameEn": "WallBaduk",
       "category": "development",
       "kicker": "GAME AI · SOLO PRODUCT",
-      "subtitle": "From a solo mobile launch to a stronger game AI",
+      "subtitle": "Mobile strategy game with on-device AI and real-time multiplayer",
       "period": "2025.05–",
-      "role": "Planning · Design · Model training & game AI · App & multiplayer development · Release",
-      "summary": "I designed and shipped a 7×7 strategy game on both app stores in three weeks. I then trained a game AI, ran it inside the mobile app, and used real match losses to improve the engine.",
-      "problem": "The bot had to choose a legal move and wall placement together within a mobile search budget. In real matches, the evaluator rewarded getting boxed into a single square, and the search sometimes discarded the opponent’s critical blocking reply.",
+      "role": "Solo product design and development · AI training and deployment · Server operations",
+      "summary": "I shipped this game solo in three weeks, deployed on-device AI, and trained three follow-up models across 480,000 games.",
+      "problem": "The bot had to anticipate traps within a tight time budget on a phone. Online games also had to survive a disconnect, even when that device was computing an AI move.",
       "contributions": [
-        "Built the Flutter game and its rule engine, including move and wall validation, territory separation, and win detection. Used Firestore to synchronize games joined by room code or automatic matchmaking.",
-        "Encoded the board as seven channels and checked for action-index collisions across 3,185 move-and-wall combinations. Trained a 3,554-parameter policy–value CNN from completed game records, then refined it with PPO against search bots and earlier policies.",
-        "Implemented on-device inference in Dart and used model scores to guide candidate ordering and evaluation. Expert and Sedol share weights and use different search breadth and time budgets. I kept the game’s rules authoritative for terminal outcomes.",
-        "Reproduced losses from real matches and revised the evaluator to account for each cell’s accessibility. I kept tactical blocking replies in the candidate set and re-searched positions where a critical reply could have been omitted."
+        "I trained a 3,554-parameter policy–value network on 160 recorded games, refined it with PPO, and combined it with on-device search. I shipped it in the Expert and Sedol bots.",
+        "I replayed 2,189 human wins against the top bots and extracted 46,288 player decisions. I then trained three new policies over a combined 480,000 games of self-play and matches against fixed opponents.",
+        "A private beta model won 24 of 32 games (75%) against the production Sedol bot. The bots swapped sides across 16 starting positions with 15 seconds per move each.",
+        "I built the match server and monitoring dashboard, with automatic handoff of AI turns when a device disconnects. Across four modes, the server acknowledged 95% of 1,536 commands within 91 ms in an isolated load test."
       ],
-      "outcome": "Shipped the first app on iOS and Android in three weeks and later released the Expert and Sedol neural search update on both stores. In a separate 192-game follow-up benchmark on unseen starting layouts, with model weights held constant, Expert won 46 of 48 and Sedol won 44 of 48 against their previous versions.",
-      "metric": {
-        "value": "3 weeks",
-        "label": "From planning to release on both stores"
-      },
+      "outcome": "The game reached 10,000+ installs across the App Store and Google Play. From November 21 to December 11, 2026, players completed 14,088 online matches, averaging 671 a day and peaking at 891.",
       "tags": [
         "PPO",
-        "Policy–Value Network",
+        "Game AI",
         "Flutter",
-        "Firebase"
+        "WebSocket"
       ],
       "links": [
         {
@@ -257,11 +276,26 @@
           "url": "https://play.google.com/store/apps/details?id=com.imtak.wall_baduk_app"
         },
         {
+          "label": "AI engine and training code",
+          "url": "https://github.com/WallBaduk-App/WallBadukAI"
+        },
+        {
           "label": "AI devlog",
           "url": "https://hahngyutak.github.io/posts/wallbaduk-bot-04/",
           "showLabel": true
         }
-      ]
+      ],
+      "highlights": [
+        {
+          "value": "10,000+",
+          "label": "iOS & Android installs"
+        },
+        {
+          "value": "671",
+          "label": "Online matches / day"
+        }
+      ],
+      "highlightsNote": "Matches · Nov 21 – Dec 11, 2026"
     },
     {
       "id": "stable",
@@ -296,18 +330,14 @@
       "subtitle": "Korean speech recognition, diarization & compression",
       "period": "2024.11",
       "role": "AI development · Dataset curation · Training & evaluation · API integration",
-      "summary": "I fine-tuned Whisper for Korean speech and domain-specific terminology, then built the pipeline that turns a meeting recording into a speaker-labeled transcript and structured summary.",
+      "summary": "I integrated speaker-attributed transcripts and summaries into a Korean meeting app and published the models and datasets.",
       "problem": "Meetings contained technical vocabulary and multiple speakers. The app also needed a speech model that could run on CPU and an API response the backend could consume.",
       "contributions": [
         "Aligned Korean subtitles with audio, resampled the recordings to 16 kHz, and filtered short clips. Built software development and economics datasets for additional fine-tuning, then selected checkpoints by word error rate.",
         "Combined x-vector embeddings with spectral clustering to identify speaker segments. Transcribed each segment, attached speaker labels, and passed the transcript to an LLM for structured summaries.",
         "Converted and quantized Whisper with CTranslate2 for faster-whisper CPU inference. Implemented S3 recording input and a JSON result API, then worked with the backend developer to connect it to the app."
       ],
-      "outcome": "Reduced the model file from 3.2 GB to 820 MB, published models and datasets on Hugging Face, and integrated speaker-labeled transcription and meeting summaries into the app.",
-      "metric": {
-        "value": "3.2GB → 820MB",
-        "label": "Model size after quantization"
-      },
+      "outcome": "Quantization reduced the CPU model from 3.2 GB to 820 MB. As of December 12, 2026, the six Hugging Face model repositories recorded 2,637 downloads in total and the two datasets recorded 5,646.",
       "tags": [
         "Whisper",
         "PyTorch",
@@ -324,10 +354,25 @@
           "url": "https://github.com/HahnGyuTak/openai-whisper-finetuning"
         },
         {
-          "label": "Public model",
+          "label": "Published model",
           "url": "https://huggingface.co/imTak/whisper_large_v3_turbo_korean_Develop"
+        },
+        {
+          "label": "All models and datasets",
+          "url": "https://huggingface.co/imTak"
         }
-      ]
+      ],
+      "highlights": [
+        {
+          "value": "2,637",
+          "label": "Model downloads"
+        },
+        {
+          "value": "5,646",
+          "label": "Dataset downloads"
+        }
+      ],
+      "highlightsNote": "Hugging Face · Dec 12, 2026"
     },
     {
       "id": "stargan-ta",
@@ -635,5 +680,12 @@
         "C"
       ]
     }
-  ]
+  ],
+  "patent": {
+    "title": "Apparatus, Method, and Computer Program for Assessing Image–Text Consistency Using Internal Visual Evidence",
+    "jurisdiction": "Republic of Korea",
+    "status": "Patent filed",
+    "date": "2026.11.13",
+    "role": "Gyutak Hahn · Co-inventor"
+  }
 }

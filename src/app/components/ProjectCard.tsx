@@ -2,6 +2,7 @@ import { forwardRef, useCallback, useLayoutEffect, useRef } from "react";
 import { motion, useIsPresent, useReducedMotion } from "motion/react";
 import { ArrowUpRight, ExternalLink, FileText } from "lucide-react";
 import type { Project } from "../data";
+import { ProjectHighlights } from "./ProjectHighlights";
 import { copy, type Language } from "../locale";
 import { spring } from "../motion";
 
@@ -109,6 +110,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
       <p className="card-subtitle">{project.subtitle}</p>
       {project.status && <span className="project-status">{project.status}</span>}
       <p className="card-summary">{project.summary}</p>
+      <ProjectHighlights project={project} />
       <div className="card-focus">
         <span>Focus</span>
         <div className="tag-list">
