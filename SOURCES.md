@@ -43,7 +43,9 @@
 - `public/images/conference-countdown-app-icon.webp`: [Conference Countdown v1.4.1 AppIcon 리소스](https://github.com/HahnGyuTak/conference-countdown/blob/v1.4.1/Assets/AppIcon.png).
 - `public/images/pawfficer-app-icon.webp`: [Pawfficer 0.1.0 build 4 배포본](https://github.com/HahnGyuTak/Pawfficer-Releases/releases/tag/v0.1.0-build4)에 포함된 AppIcon.
 - `public/images/wallbaduk-game.png`: 본인 WallBadukApp 프로젝트의 `assets/screenshot/6.png`. 개발 버전 화면이며 원본 DEBUG 표시를 유지했습니다.
-- 벽바둑 상세에는 기존 AI 대전 화면(`wallbaduk-release.webp`)과 WallBadukApp의 실제 QA 캡처를 사용했습니다. 벽 설치 안내(11월 16일), 피스 상점(11월 20일), 친구 대전 방과 온라인 매칭, Neo 관전(11월 30일) 화면을 WebP로 변환했습니다.
+- 벽바둑 상세의 `public/images/wallbaduk/`에는 2026년 12월 앱 검증 화면을 원본 해상도의 WebP로 변환해 사용했습니다.
+  - 홈과 피스 상점은 12월 12일 `christmas-ui-20261212/more-snow`의 Flutter 위젯 캡처입니다. 크리스마스 테마의 스토어 배포 여부나 실제 결제 내역을 나타내지 않습니다.
+  - AI 난이도는 `friend-lobby/origin-trio-difficulty.png`, Neo 3인 관전과 벽 부수기는 `wall-breaker-redesign-20261204/verified`, 3인 대국 결과는 `result-final-20261203/screens/neo-3-ranked.png`에서 가져왔습니다.
 - `public/images/mote-recording.jpg`, `mote-summary.jpg`: Mote 발표 PDF 4쪽에 포함된 실제 앱 화면 원본 JPEG를 추출했습니다.
 
 ## Original template & libraries

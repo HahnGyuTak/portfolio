@@ -963,6 +963,9 @@ footer {
 .wallbaduk-gallery img {
   display: block;
   width: 100%;
+  aspect-ratio: 780 / 1688;
+  object-fit: contain;
+  background: #faf6ef;
   border-radius: 8px;
   border: 1px solid #0001;
 }

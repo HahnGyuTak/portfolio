@@ -188,12 +188,12 @@ function DialogContent({
             <h3>App Screens</h3>
             <div className="wallbaduk-gallery">
               {Object.entries(t.wallbadukScreens).map(([screen, label]) => {
-                const src = `./images/wallbaduk-${screen}.webp`;
+                const src = `./images/wallbaduk/${screen}.webp`;
                 return (
                   <a key={screen} href={src} target="_blank" rel="noopener noreferrer"
                     aria-label={language === "ko" ? `${label} 화면 크게 보기 (새 탭)` : `Open ${label} full size in a new tab`}>
                     <img src={src} alt="" loading="lazy" decoding="async"
-                      width={screen === "release" ? 720 : 780} height={screen === "release" ? 1560 : 1688} />
+                      width={780} height={screen === "home" || screen === "pieces" ? 1508 : 1688} />
                     <span>{label}<ArrowUpRight size={14} aria-hidden="true" /></span>
                   </a>
                 );
