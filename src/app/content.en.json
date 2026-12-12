@@ -305,7 +305,7 @@
       "period": "Submitted 2026.09.24",
       "status": "ICASSP 2027 · Under Review",
       "role": "First author · Method design · Implementation & experiments · Writing",
-      "organization": "PRML Lab, Korea University",
+      "lab": "PRML Lab",
       "summary": "As first author, I designed and implemented an inference-time intervention that uses a multimodal model’s internal visual evidence to improve how it pairs attributes with objects.",
       "problem": "A model can recognize both a black plate and an orange napkin yet swap their colors in its answer. I examined attention and hidden states across layers to locate visual evidence for the correct pairings.",
       "contributions": [
@@ -381,7 +381,7 @@
       "subtitle": "Transfer learning for facial expression generation",
       "period": "2023.01–06",
       "role": "Preprocessing · Model adaptation · Experiments · Co-authored paper",
-      "organization": "MINES Lab, Sejong University",
+      "lab": "MINES Lab",
       "summary": "I worked with my co-authors to transfer pretrained StarGAN weights to a six-expression task, from face preprocessing and model changes through experiments and paper writing.",
       "problem": "The pretrained generator and discriminator expected five attributes. Adding a sixth expression changed the layer dimensions and prevented the original weights from loading directly.",
       "contributions": [
@@ -447,7 +447,7 @@
       "subtitle": "Singing voice conversion with limited-data augmentation",
       "period": "2023.07–12",
       "role": "Audio preprocessing & augmentation · Diff-SVC training & experiments",
-      "organization": "MINES Lab, Sejong University",
+      "lab": "MINES Lab",
       "summary": "I prepared singing audio, trained voice conversion models for multiple singers, and used DiffWave to supplement recordings for singers with fewer samples.",
       "problem": "Available recordings varied by singer, and some targets had too little usable audio after segmentation and silence removal.",
       "contributions": [
@@ -563,18 +563,21 @@
   ],
   "researchHistory": [
     {
+      "lab": "PRML Lab",
       "organization": "PRML Lab, Korea University",
       "role": "Graduate Researcher",
       "period": "2025.09–",
       "topic": "Visual reasoning in vision-language models"
     },
     {
+      "lab": "UTL Lab",
       "organization": "UTL Lab, Korea University",
       "role": "Undergraduate Researcher",
       "period": "2024.05–2025.01",
-      "topic": "VLM domain generalization · Diffusion-based style transfer & synthetic data"
+      "topic": "Reproduced PromptStyler to study zero-shot domain generalization with CLIP. Contributed to StyleFusion, a manuscript on diversifying synthetic images with diffusion models (submission withdrawn)."
     },
     {
+      "lab": "MINES Lab",
       "organization": "MINES Lab, Sejong University",
       "role": "Undergraduate Researcher",
       "period": "2023.01–12",
@@ -582,6 +585,7 @@
     }
   ],
   "submission": {
+    "lab": "PRML Lab",
     "title": "STABLE: Single-Pass Training-Free Attribute Binding via Layer-Wise Evidence in Multimodal LLMs",
     "authors": "Gyu-Tak Hahn · Jumin Han · Seong-Whan Lee",
     "venue": "ICASSP 2027",
@@ -589,6 +593,7 @@
     "submittedAt": "2026.09.24"
   },
   "publication": {
+    "lab": "MINES Lab",
     "title": "StarGAN-TA: StarGAN with Transfer Learning for Improved Facial Expression Generation Performance",
     "authors": "S. H. Pak · G. T. Hahn · S. Lee · H. S. Kim",
     "venue": "38th ICROS Annual Conference (ICROS 2023)",
@@ -681,6 +686,7 @@
     }
   ],
   "patent": {
+    "applicationNumber": "10-2026-0227079",
     "title": "Apparatus, Method, and Computer Program for Assessing Image–Text Consistency Using Internal Visual Evidence",
     "jurisdiction": "Republic of Korea",
     "status": "Patent filed",

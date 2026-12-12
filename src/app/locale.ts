@@ -37,6 +37,7 @@ export const copy = {
     featuredProject: "대표 프로젝트",
     closeDetails: "프로젝트 상세 닫기",
     researchStart: "2025.09 시작",
+    applicationNumber: "출원번호",
     submitted: "제출 · 제1저자",
     conference: "38th ICROS Annual Conference · pp. 924–925",
     moteRecording: "Mote 앱의 회의 녹음 화면",
@@ -53,6 +54,7 @@ export const copy = {
     description: "한규탁 — 이미지·텍스트·음성 AI 연구부터 앱 개발과 서비스 운영까지. AI 연구·개발 프로젝트와 경력.",
   },
   en: {
+    applicationNumber: "Application No.",
     intro: [
       "I research image, language, and audio AI and turn models into usable applications.",
       "I learn the tools each project needs, from model development to product launch and operation.",

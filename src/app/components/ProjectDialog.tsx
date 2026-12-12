@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
-import type { Project } from "../data";
+import { getContent, type Project } from "../data";
 import { copy, type Language } from "../locale";
 import { quickSpring, spring } from "../motion";
 
@@ -24,6 +24,7 @@ function DialogContent({
   const isPresent = useIsPresent();
   const reducedMotion = useReducedMotion();
   const t = copy[language];
+  const lab = getContent(language).researchHistory.find((entry) => entry.lab === project.lab);
   const languageLabel = language === "ko" ? "Switch to English" : "한국어로 보기";
 
   useLayoutEffect(() => {
@@ -108,7 +109,10 @@ function DialogContent({
         )}
         <div className="dialog-role">
           <span>MY ROLE</span>
-          <p>{project.role}</p>
+          <p>
+            {lab && <><strong>{lab.organization} · {lab.role}</strong><br /></>}
+            {project.role}
+          </p>
         </div>
         <div className="detail-block">
           <h3>Problem</h3>

@@ -152,7 +152,10 @@ function ResearchCard({
         </div>
       )}
       <div className="v2-card-body">
-        <p className="v2-card-category">{project.category === "research" ? "Research" : "Development"}</p>
+        <p className="v2-card-category">
+          {project.category === "research" ? "Research" : "Development"}
+          {project.lab && ` · ${project.lab}`}
+        </p>
         <div className="v2-card-copy">
           <div className="v2-card-description">
             <h3>

@@ -1,6 +1,6 @@
 import { type MouseEvent } from "react";
 import { ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react";
-import { type getContent } from "./data";
+import { type getContent, type Project } from "./data";
 import { copy, type Language } from "./locale";
 import "../styles/portfolio-sections.css";
 
@@ -89,7 +89,7 @@ export function PublicationsV2({ language, data }: SectionProps) {
           <span className="v2-publication-year">{submission.submittedAt.slice(0, 4)}</span>
           <div>
             <div className="v2-venue">
-              {submission.venue}
+              {submission.venue} · {submission.lab}
               <span className="v2-review-state">{submission.status}</span>
             </div>
             <h3 lang="en">{submission.title}</h3>
@@ -103,7 +103,7 @@ export function PublicationsV2({ language, data }: SectionProps) {
         <article className="v2-citation">
           <span className="v2-publication-year">{publication.date.slice(0, 4)}</span>
           <div>
-            <p className="v2-venue" lang="en" title={publication.venue}>ICROS 2023</p>
+            <p className="v2-venue" lang="en" title={publication.venue}>ICROS 2023 · {publication.lab}</p>
             <h3 className="v2-published-title" lang="en">{publication.title}</h3>
             <Authors names={publication.authors} highlight="G. T. Hahn" lang="en" />
             <div className="v2-publication-links">
@@ -130,6 +130,8 @@ export function PublicationsV2({ language, data }: SectionProps) {
             <h3 className="v2-published-title" id="patent-title">{patent.title}</h3>
             <p className="v2-authors">{patent.role}</p>
             <p className="v2-publication-meta">
+              <span className="application-number">{copy[language].applicationNumber} {patent.applicationNumber}</span>
+              {" · "}
               <time dateTime={patent.date.replaceAll(".", "-")}>{patent.date}</time>
             </p>
           </div>
@@ -204,6 +206,23 @@ export function ToolkitV2({ language, data, projectHref, onProjectClick }: Secti
   );
 }
 
+export function LabProjects({ projects, lab, projectHref, onProjectClick }: ProjectNavigationProps & {
+  projects: Project[];
+  lab: string;
+}) {
+  const works = projects.filter((project) => project.lab === lab);
+  if (!works.length) return null;
+  return (
+    <div className="lab-projects">
+      {works.map(({ id, name }) => (
+        <a key={id} href={projectHref(id)} onClick={(event) => onProjectClick(event, id)}>
+          {name}<ArrowRight size={14} aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function ExperienceV2({ language, data, projectHref, onProjectClick }: SectionProps & ProjectNavigationProps) {
   const research = data.researchHistory.map((entry) => {
     const current = entry.period.endsWith("–");
@@ -213,7 +232,8 @@ export function ExperienceV2({ language, data, projectHref, onProjectClick }: Se
     return { ...entry, period, current };
   });
   const souf = data.projects.find((entry) => entry.id === "souf");
-  const experience = [...research];
+  type Position = Omit<(typeof research)[number], "lab"> & { lab?: string };
+  const experience: Position[] = [...research];
   if (souf) {
     experience.push({
       organization: souf.name,
@@ -250,6 +270,10 @@ export function ExperienceV2({ language, data, projectHref, onProjectClick }: Se
               <div>
                 <h3>{entry.organization}</h3>
                 <p className="v2-position-summary"><strong>{entry.role}</strong> · {entry.topic}</p>
+                {entry.lab && (
+                  <LabProjects lab={entry.lab} projects={data.projects}
+                    projectHref={projectHref} onProjectClick={onProjectClick} />
+                )}
               </div>
             </article>
           ))}

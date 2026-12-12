@@ -84,7 +84,8 @@ PromptStyler는 본인 요청에 따라 공개 프로젝트 카드·상세와 �
 - 벽바둑 양대 스토어 설치 1만 건 이상은 개발자 제공 합산 수치입니다. 2026.11.21–12.11 KST의 온라인 완료 대국은 사람 간 3,820판과 AI 포함 10,268판입니다. 일반 Sedol 기보는 별도 집계합니다.
 - [정식판 AI 엔진과 학습 코드](https://github.com/WallBaduk-App/WallBadukAI). 48만 판은 후속 정책망 3종의 학습 대국 총합입니다. 베타 후보의 24승은 정식 Sedol과 수당 15초, 16개 초기 배치에서 선후공을 바꿔 진행한 32판 기준입니다.
 - [Hugging Face](https://huggingface.co/imTak) 공개 모델 6종과 데이터셋 2종의 누적 다운로드를 각각 합산했습니다. GitHub Releases에서는 Pawfficer의 DMG·ZIP과 GPU Monitor의 ZIP 파일만 합산했습니다. 두 플랫폼 모두 고유 이용자 수를 뜻하지 않습니다.
-- 국내 특허는 출원번호통지서에서 공동발명자와 출원일을 확인했습니다. 영문 제목은 한국어 명칭을 번역했습니다. 원문·출원번호는 공개하지 않습니다.
+- 국내 특허의 출원번호, 발명 명칭, 공동발명자와 출원일을 출원번호통지서에서 확인했습니다. 영문 제목은 한국어 명칭을 번역했습니다. 통지서 원문은 포함하지 않습니다.
+- CV와 본인 설명에 따라 MINES Lab의 StarGAN-TA 및 Diff-SVC × DiffWave, UTL Lab의 PromptStyler 재현 및 StyleFusion 원고 작업을 구분했습니다. 제출 후 철회한 StyleFusion은 연구 이력에만 포함했습니다.
 
 ## STABLE evidence (2026.10.22)
 

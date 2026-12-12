@@ -99,6 +99,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
           {project.id === "wallbaduk"
             ? t.featuredProject
             : project.category === "research" ? "Research" : "Development"}
+          {project.lab && ` · ${project.lab}`}
         </span>
         <time>{project.period}</time>
       </div>

@@ -16,7 +16,7 @@ import ProjectDialog from "./components/ProjectDialog";
 import { ProjectCard } from "./components/ProjectCard";
 import { spring, quickSpring } from "./motion";
 import { PortfolioResearch } from "./PortfolioResearch";
-import { ProfileV2, PublicationsV2, ToolkitV2, ExperienceV2, ContactV2 } from "./PortfolioSections";
+import { ProfileV2, PublicationsV2, ToolkitV2, ExperienceV2, ContactV2, LabProjects } from "./PortfolioSections";
 import "../styles/portfolio-v2.css";
 
 const sections = [
@@ -476,6 +476,8 @@ export default function App() {
                     <h4>{r.organization}</h4>
                     <span className="research-role">{r.role}</span>
                     <p>{r.topic}</p>
+                    <LabProjects lab={r.lab} projects={projects}
+                      projectHref={projectHref} onProjectClick={openProjectLink} />
                   </article>
                 ))}
               </div>
@@ -497,7 +499,7 @@ export default function App() {
               <h3 className="group-title">Papers</h3>
               <article className="publication">
                 <div className="publication-meta">
-                  <span>{data.submission.venue}</span>
+                  <span>{data.submission.venue} · {data.submission.lab}</span>
                   <span className="project-status">{data.submission.status}</span>
                 </div>
                 <h4>{data.submission.title}</h4>
@@ -511,7 +513,7 @@ export default function App() {
                 {...external}
               >
                 <span>
-                  ICROS 2023 <ArrowUpRight size={17} />
+                  ICROS 2023 · {data.publication.lab} <ArrowUpRight size={17} />
                 </span>
                 <h4>{data.publication.title}</h4>
                 <p>{data.publication.authors}</p>
@@ -525,7 +527,11 @@ export default function App() {
                 </div>
                 <h4>{data.patent.title}</h4>
                 <p>{data.patent.role}</p>
-                <small><time dateTime={data.patent.date.replaceAll(".", "-")}>{data.patent.date}</time></small>
+                <small>
+                  <span className="application-number">{t.applicationNumber} {data.patent.applicationNumber}</span>
+                  {" · "}
+                  <time dateTime={data.patent.date.replaceAll(".", "-")}>{data.patent.date}</time>
+                </small>
               </article>
               <h3 className="group-title awards-title">Awards</h3>
               <div className="awards-list">

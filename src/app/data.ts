@@ -10,7 +10,7 @@ export type Project = {
   status?: string;
   period: string;
   role: string;
-  organization?: string;
+  lab?: string;
   summary: string;
   problem: string;
   contributions: string[];

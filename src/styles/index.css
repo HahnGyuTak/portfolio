@@ -532,6 +532,13 @@ svg {
   visibility: visible;
   transform: translateY(0);
 }
+@media (max-width: 420px) {
+  .resource-link:nth-child(n + 3) .link-tooltip {
+    left: auto;
+    right: -1px;
+    max-width: 148px;
+  }
+}
 .details-button {
   display: flex;
   gap: 5px;
@@ -580,6 +587,29 @@ svg {
 .research-role {
   font-size: 11px;
   color: #777;
+}
+.lab-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 18px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.lab-projects a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lab-projects a:is(:hover, :focus-visible) {
+  text-decoration-thickness: 2px;
+}
+.application-number {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .research-list p {
   font-size: 12px;

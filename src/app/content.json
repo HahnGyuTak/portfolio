@@ -305,7 +305,7 @@
       "period": "2026.09.24 제출",
       "status": "ICASSP 2027 · Under Review",
       "role": "제1저자 · 아이디어·방법 설계 · 코드 구현·실험 · 논문 작성",
-      "organization": "고려대학교 PRML 연구실",
+      "lab": "PRML Lab",
       "summary": "멀티모달 LLM이 속성과 사물의 관계를 뒤바꾸는 원인을 레이어별로 분석하고, 모델을 재학습하지 않고 단일 순전파 안에서 판단을 보정하는 방법을 설계했습니다.",
       "problem": "모델이 이미지의 사물과 색상을 각각 인식해도, 어느 사물에 어떤 색이 속하는지 뒤바꾸는 경우가 있었습니다. 내부의 시각적 근거가 최종 판단에 반영되는 위치와 조건을 분석했습니다.",
       "contributions": [
@@ -376,7 +376,7 @@
       "subtitle": "얼굴 표정 생성을 위한 전이학습 연구",
       "period": "2023.01–06",
       "role": "전처리 · 모델 변경 · 실험 · 논문 공동 작성",
-      "organization": "세종대학교 MINES 연구실",
+      "lab": "MINES Lab",
       "summary": "사전학습 StarGAN의 가중치 구조를 다섯 얼굴 속성에서 여섯 표정으로 바꾸고, 전처리부터 논문 작성까지 공동 수행했습니다.",
       "problem": "기존 StarGAN은 얼굴 속성 5개를 입력받았지만, 목표 데이터는 표정 6개로 구성돼 기존 체크포인트의 입출력 차원을 그대로 사용할 수 없었습니다.",
       "contributions": [
@@ -433,7 +433,7 @@
       "subtitle": "소량 데이터 증강을 통한 가창 음성 변환",
       "period": "2023.07–12",
       "role": "음성 전처리·증강 · Diff-SVC 모델 학습·실험",
-      "organization": "세종대학교 MINES 연구실",
+      "lab": "MINES Lab",
       "summary": "가수별 가창 음성을 전처리해 Diff-SVC를 학습하고, 샘플이 적은 대상은 DiffWave로 증강해 원본 데이터만 쓴 조건과 비교했습니다.",
       "problem": "가수마다 확보한 가창 샘플의 양이 달랐습니다. 긴 음원의 무음을 제거해 학습에 쓰면서, 변환한 보컬을 원래 반주와 합칠 때는 재생 타이밍을 유지해야 했습니다.",
       "contributions": [
@@ -545,18 +545,21 @@
   ],
   "researchHistory": [
     {
+      "lab": "PRML Lab",
       "organization": "고려대학교 PRML Lab",
       "role": "석사 연구",
       "period": "2025.09–",
       "topic": "Vision-Language Model의 Visual Reasoning"
     },
     {
+      "lab": "UTL Lab",
       "organization": "고려대학교 UTL Lab",
       "role": "학부연구생",
       "period": "2024.05–2025.01",
-      "topic": "VLM 도메인 일반화 · 확산 모델 스타일 전이·합성 데이터"
+      "topic": "CLIP 기반 제로샷 도메인 일반화를 위한 PromptStyler 재현 · 확산 모델로 합성 이미지의 다양성을 높이는 StyleFusion 연구 및 원고 작성 참여(제출 후 철회)"
     },
     {
+      "lab": "MINES Lab",
       "organization": "세종대학교 MINES Lab",
       "role": "학부연구생",
       "period": "2023.01–12",
@@ -564,6 +567,7 @@
     }
   ],
   "submission": {
+    "lab": "PRML Lab",
     "title": "STABLE: Single-Pass Training-Free Attribute Binding via Layer-Wise Evidence in Multimodal LLMs",
     "authors": "Gyu-Tak Hahn · Jumin Han · Seong-Whan Lee",
     "venue": "ICASSP 2027",
@@ -571,6 +575,7 @@
     "submittedAt": "2026.09.24"
   },
   "publication": {
+    "lab": "MINES Lab",
     "title": "StarGAN-TA: StarGAN with Transfer Learning for Improved Facial Expression Generation Performance",
     "authors": "S. H. Pak · G. T. Hahn · S. Lee · H. S. Kim",
     "venue": "38th ICROS Annual Conference (ICROS 2023)",
@@ -644,6 +649,7 @@
     }
   ],
   "patent": {
+    "applicationNumber": "10-2026-0227079",
     "title": "내부 시각 증거를 이용한 이미지-텍스트 정합성 판단 장치, 방법 및 컴퓨터프로그램",
     "jurisdiction": "대한민국",
     "status": "특허 출원",
