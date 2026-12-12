@@ -8,7 +8,6 @@ import { quickSpring, spring } from "../motion";
 type ProjectDialogProps = {
   project: Project | null;
   language: Language;
-  version: 1 | 2;
   versionControl: ReactNode;
   onToggleLanguage: () => void;
   onClose: () => void;
@@ -17,7 +16,6 @@ type ProjectDialogProps = {
 function DialogContent({
   project,
   language,
-  version,
   versionControl,
   onToggleLanguage,
   onClose,
@@ -186,16 +184,22 @@ function DialogContent({
           </figure>
         )}
         {project.id === "wallbaduk" && (
-          <figure className="project-screens">
-            <div>
-              <img
-                src={version === 2 ? "./images/wallbaduk-release.webp" : "./images/wallbaduk-game.png"}
-                alt={version === 1 ? t.wallbadukAlt : language === "ko" ? "벽바둑의 7×7 게임판과 AI 대전 화면" : "WallBaduk 7×7 board during an AI match"}
-                loading="lazy"
-              />
+          <section className="detail-block project-screens">
+            <h3>App Screens</h3>
+            <div className="wallbaduk-gallery">
+              {Object.entries(t.wallbadukScreens).map(([screen, label]) => {
+                const src = `./images/wallbaduk-${screen}.webp`;
+                return (
+                  <a key={screen} href={src} target="_blank" rel="noopener noreferrer"
+                    aria-label={language === "ko" ? `${label} 화면 크게 보기 (새 탭)` : `Open ${label} full size in a new tab`}>
+                    <img src={src} alt="" loading="lazy" decoding="async"
+                      width={screen === "release" ? 720 : 780} height={screen === "release" ? 1560 : 1688} />
+                    <span>{label}<ArrowUpRight size={14} aria-hidden="true" /></span>
+                  </a>
+                );
+              })}
             </div>
-            <figcaption>{version === 1 ? t.wallbadukCaption : language === "ko" ? "벽바둑 앱의 AI 대전 화면" : "AI match in the WallBaduk app"}</figcaption>
-          </figure>
+          </section>
         )}
       </div>
     </motion.dialog>

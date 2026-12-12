@@ -298,7 +298,7 @@ export default function App() {
     (p) => filter === "all" || p.category === filter,
   );
   const dialog = (
-    <ProjectDialog key="project-dialog" project={selected} language={language} version={version}
+    <ProjectDialog key="project-dialog" project={selected} language={language}
       versionControl={versionControl} onToggleLanguage={toggleLanguage} onClose={closeProject} />
   );
   if (version === 2) {

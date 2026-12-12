@@ -252,12 +252,11 @@
       "period": "2025.05–",
       "role": "Solo product design and development · AI training and deployment · Server operations",
       "summary": "I shipped this game solo in three weeks, deployed on-device AI, and trained three follow-up models across 480,000 games.",
-      "problem": "The bot had to anticipate traps within a tight time budget on a phone. Online games also had to survive a disconnect, even when that device was computing an AI move.",
+      "problem": "The AI had to choose a move quickly on a phone while anticipating how an opponent could cut off its escape routes several turns later.",
       "contributions": [
         "I trained a 3,554-parameter policy–value network on 160 recorded games, refined it with PPO, and combined it with on-device search. I shipped it in the Expert and Sedol bots.",
         "I replayed 2,189 human wins against the top bots and extracted 46,288 player decisions. I then trained three new policies over a combined 480,000 games of self-play and matches against fixed opponents.",
-        "A private beta model won 24 of 32 games (75%) against the production Sedol bot. The bots swapped sides across 16 starting positions with 15 seconds per move each.",
-        "I built the match server and monitoring dashboard, with automatic handoff of AI turns when a device disconnects. Across four modes, the server acknowledged 95% of 1,536 commands within 91 ms in an isolated load test."
+        "A private beta model won 24 of 32 games (75%) against the production Sedol bot. The bots swapped sides across 16 starting positions with 15 seconds per move each."
       ],
       "outcome": "The game reached 10,000+ installs across the App Store and Google Play. From November 21 to December 11, 2026, players completed 14,088 online matches, averaging 671 a day and peaking at 891.",
       "tags": [

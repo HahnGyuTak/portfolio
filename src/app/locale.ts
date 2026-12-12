@@ -42,8 +42,14 @@ export const copy = {
     moteRecording: "Mote 앱의 회의 녹음 화면",
     moteSummary: "Mote 앱의 AI 회의 요약 결과 화면",
     moteCaption: "실제 앱 화면 · 녹음 및 회의 요약",
-    wallbadukAlt: "벽바둑 개발 버전의 7×7 게임판과 2인 대결 화면",
-    wallbadukCaption: "개발 버전의 실제 대전 화면",
+    wallbadukScreens: {
+      release: "AI 대전",
+      rules: "벽 설치 튜토리얼",
+      pieces: "게임 말 꾸미기",
+      friends: "친구 대전 방 만들기",
+      matching: "온라인 매칭",
+      spectate: "Neo 대국 관전",
+    },
     description: "한규탁 — 이미지·텍스트·음성 AI 연구부터 앱 개발과 서비스 운영까지. AI 연구·개발 프로젝트와 경력.",
   },
   en: {
@@ -68,8 +74,14 @@ export const copy = {
     moteRecording: "Meeting recording screen in Mote",
     moteSummary: "AI meeting summary screen in Mote",
     moteCaption: "App screenshots · Recording and meeting summary",
-    wallbadukAlt: "Wallbaduk development build showing a 7×7 board and two-player match",
-    wallbadukCaption: "Gameplay screenshot from the development build",
+    wallbadukScreens: {
+      release: "AI match",
+      rules: "Wall placement tutorial",
+      pieces: "Piece skins",
+      friends: "Private room setup",
+      matching: "Online matchmaking",
+      spectate: "Spectating a Neo match",
+    },
     description: "Gyutak Hahn — AI researcher and developer working across image, language, and audio models, applications, and product development.",
   },
 };

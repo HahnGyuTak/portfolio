@@ -43,6 +43,7 @@
 - `public/images/conference-countdown-app-icon.webp`: [Conference Countdown v1.4.1 AppIcon 리소스](https://github.com/HahnGyuTak/conference-countdown/blob/v1.4.1/Assets/AppIcon.png).
 - `public/images/pawfficer-app-icon.webp`: [Pawfficer 0.1.0 build 4 배포본](https://github.com/HahnGyuTak/Pawfficer-Releases/releases/tag/v0.1.0-build4)에 포함된 AppIcon.
 - `public/images/wallbaduk-game.png`: 본인 WallBadukApp 프로젝트의 `assets/screenshot/6.png`. 개발 버전 화면이며 원본 DEBUG 표시를 유지했습니다.
+- 벽바둑 상세에는 기존 AI 대전 화면(`wallbaduk-release.webp`)과 WallBadukApp의 실제 QA 캡처를 사용했습니다. 벽 설치 안내(11월 16일), 피스 상점(11월 20일), 친구 대전 방과 온라인 매칭, Neo 관전(11월 30일) 화면을 WebP로 변환했습니다.
 - `public/images/mote-recording.jpg`, `mote-summary.jpg`: Mote 발표 PDF 4쪽에 포함된 실제 앱 화면 원본 JPEG를 추출했습니다.
 
 ## Original template & libraries
@@ -79,7 +80,7 @@ PromptStyler는 본인 요청에 따라 공개 프로젝트 카드·상세와 �
 ## 2026.12.12 갱신 근거
 
 - 벽바둑 양대 스토어 설치 1만 건 이상은 개발자 제공 합산 수치입니다. 2026.11.21–12.11 KST의 온라인 완료 대국은 사람 간 3,820판과 AI 포함 10,268판입니다. 일반 Sedol 기보는 별도 집계합니다.
-- [정식판 AI 엔진과 학습 코드](https://github.com/WallBaduk-App/WallBadukAI). 48만 판은 후속 정책망 3종의 학습 대국 총합입니다. 베타 후보의 24승은 정식 Sedol과 수당 15초, 16개 초기 배치에서 선후공을 바꿔 진행한 32판 기준입니다. 서버 지연은 격리된 환경의 측정값입니다.
+- [정식판 AI 엔진과 학습 코드](https://github.com/WallBaduk-App/WallBadukAI). 48만 판은 후속 정책망 3종의 학습 대국 총합입니다. 베타 후보의 24승은 정식 Sedol과 수당 15초, 16개 초기 배치에서 선후공을 바꿔 진행한 32판 기준입니다.
 - [Hugging Face](https://huggingface.co/imTak) 공개 모델 6종과 데이터셋 2종의 누적 다운로드를 각각 합산했습니다. GitHub Releases에서는 Pawfficer의 DMG·ZIP과 GPU Monitor의 ZIP 파일만 합산했습니다. 두 플랫폼 모두 고유 이용자 수를 뜻하지 않습니다.
 - 국내 특허는 출원번호통지서에서 공동발명자와 출원일을 확인했습니다. 영문 제목은 한국어 명칭을 번역했습니다. 원문·출원번호는 공개하지 않습니다.
 
