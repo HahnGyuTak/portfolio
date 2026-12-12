@@ -2,6 +2,7 @@ import { ArrowRight, Download, ExternalLink, FileText, Trophy } from "lucide-rea
 import type { MouseEvent } from "react";
 import type { Project } from "./data";
 import { ProjectHighlights } from "./components/ProjectHighlights";
+import { ResearchLabs } from "./components/ResearchLabs";
 import { copy, type Language } from "./locale";
 import "../styles/portfolio-research.css";
 
@@ -241,6 +242,7 @@ export function PortfolioResearch({
             <ResearchCard key={project.id} project={project} language={language} onOpenProject={onOpenProject} />
           ))}
         </div>
+        <ResearchLabs language={language} filter={filter} onOpenProject={onOpenProject} />
       </div>
     </section>
   );

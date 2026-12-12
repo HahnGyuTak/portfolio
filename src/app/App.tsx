@@ -14,6 +14,7 @@ import { getContent, projectOrder, type Project } from "./data";
 import { copy, readLanguage, rememberLanguage, type Language } from "./locale";
 import ProjectDialog from "./components/ProjectDialog";
 import { ProjectCard } from "./components/ProjectCard";
+import { ResearchLabs } from "./components/ResearchLabs";
 import { spring, quickSpring } from "./motion";
 import { PortfolioResearch } from "./PortfolioResearch";
 import { ProfileV2, PublicationsV2, ToolkitV2, ExperienceV2, ContactV2, LabProjects } from "./PortfolioSections";
@@ -64,12 +65,25 @@ function LanguageButton({ language, onToggle, showIcon }: {
   );
 }
 
+function readFilter() {
+  const filter = new URLSearchParams(location.search).get("filter");
+  return filter === "research" || filter === "development" ? filter : "all";
+}
+
 export default function App() {
   const reduceMotion = useReducedMotion();
   const [version, setVersion] = useState(readVersion);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("");
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState<string>(readFilter);
+  const changeFilter = (next: string) => {
+    const url = new URL(location.href);
+    if (next === "all") url.searchParams.delete("filter");
+    else url.searchParams.set("filter", next);
+    url.hash = "projects";
+    history.replaceState(history.state, "", url);
+    setFilter(next);
+  };
   const [language, setLanguage] = useState<Language>(readLanguage);
   const [selectedId, setSelectedId] = useState<string | null>(() =>
     new URLSearchParams(location.search).get("project"),
@@ -205,6 +219,7 @@ export default function App() {
       closing.current = false;
       dialogReturn.current = projectReturn();
       setSelectedId(new URLSearchParams(location.search).get("project"));
+      setFilter(readFilter());
       setLanguage(readLanguage());
       setVersion(readVersion());
     };
@@ -337,7 +352,7 @@ export default function App() {
         <main>
           <ProfileV2 data={data} language={language} resumeHref={resumeHref} />
           <PortfolioResearch language={language} projects={projects} visible={visible} filter={filter}
-            onFilterChange={setFilter} onOpenProject={openProject} />
+            onFilterChange={changeFilter} onOpenProject={openProject} />
           <PublicationsV2 data={data} language={language} />
           <ToolkitV2 data={data} language={language} projectHref={projectHref} onProjectClick={openProjectLink} />
           <ExperienceV2 data={data} language={language} projectHref={projectHref} onProjectClick={openProjectLink} />
@@ -434,7 +449,7 @@ export default function App() {
                 key={f.id}
                 className={filter === f.id ? "selected" : ""}
                 aria-pressed={filter === f.id}
-                onClick={() => setFilter(f.id)}
+                onClick={() => changeFilter(f.id)}
               >
                 {f.label}
                 <span>
@@ -463,6 +478,7 @@ export default function App() {
               ))}
             </AnimatePresence>
           </div>
+          <ResearchLabs language={language} filter={filter} onOpenProject={openProject} />
         </section>
         <section id="experience" className="section experience-section">
           <h2 className="section-title">EXPERIENCE</h2>

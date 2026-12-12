@@ -22,7 +22,6 @@
 | 유배지 매치 | [배포 주소](https://exile-match.duckdns.org/), 본인 프로젝트의 개발 문서와 모바일 화면 2종. 500개 연결은 실제 동시 이용자 수와 별개인 배포 전 부하 시험 수치입니다. |
 | GPU Monitor | [앱 소스·README](https://github.com/HahnGyuTak/gpu-monitor), [Apple Silicon 릴리스](https://github.com/HahnGyuTak/gpu-monitor/releases/latest) |
 | Conference Countdown | [앱 소스·README](https://github.com/HahnGyuTak/conference-countdown), [Apple Silicon 릴리스](https://github.com/HahnGyuTak/conference-countdown/releases/latest) |
-| MLLM Image Edit | [모델 통합·추론 코드](https://github.com/HahnGyuTak/DL-project), [공개 웹 UI](https://model-dock.pages.dev/chatbot) |
 | Pawfficer | [앱 소개와 배포](https://github.com/HahnGyuTak/Pawfficer-Releases), [macOS 다운로드](https://github.com/HahnGyuTak/Pawfficer-Releases/releases/latest) |
 | STABLE | 본인 제공 `ICASSP2027.pdf`, `STABLE_github` 코드, ICASSP 2027 제출·심사 중 상태 본인 확인 |
 | StarGAN-TA | [연구 저장소](https://github.com/shp216/StarGAN-TA), [ICROS 논문](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11480637), CV |
@@ -67,9 +66,11 @@
 - 당시 모델이 원하는 JSON 출력을 충분히 생성하지 못해 여러 문서 샘플을 수집하고 입출력 학습 데이터를 직접 구축한 뒤, OpenAI API로 GPT 모델을 파인튜닝했다는 본인 설명을 핵심 기여로 반영했습니다.
 - 특정 GPT 버전, 데이터 규모, 학습 설정, 출력 성공률이나 성능 개선 수치는 확인되지 않아 기재하지 않았습니다. Focus 태그는 GPT Fine-tuning과 Dataset Curation으로 정리했습니다.
 
-## Reserved research references (2026.10.22)
+## Undergraduate research (2026.12.12)
 
-PromptStyler는 본인 요청에 따라 공개 프로젝트 카드·상세와 이력서의 개별 프로젝트 항목에서 제외했습니다. 추후 학부연구생 경험을 설명할 때 활용하도록 [본인 재현 코드](https://github.com/HahnGyuTak/PromptStyler), [원논문](https://promptstyler.github.io/) 및 로컬 경험 원문을 보존합니다.
+PromptStyler는 본인 요청에 따라 공개 프로젝트 카드·상세와 이력서의 개별 프로젝트 항목에서 제외했습니다. UTL 연구 활동의 근거로 [본인 재현 코드](https://github.com/HahnGyuTak/PromptStyler), [원논문](https://promptstyler.github.io/) 및 로컬 경험 원문을 보존합니다.
+
+OfficeHome 분류 정확도는 UTL 재현 실험표의 직접 측정 행에서 확인했습니다. 기본 문장과 PromptStyler 순서로 ViT-L/14는 86.5%, 88.1%, ViT-B/16은 82.6%, 81.7%입니다. StyleFusion 연구 활동과 MINES 실험 내용은 연구 미팅 기록과 본인의 연구 경험 정리 자료에 근거했습니다.
 
 ## Diff-SVC / DiffWave final report (2026.10.22)
 
@@ -85,7 +86,7 @@ PromptStyler는 본인 요청에 따라 공개 프로젝트 카드·상세와 �
 - [정식판 AI 엔진과 학습 코드](https://github.com/WallBaduk-App/WallBadukAI). 48만 판은 후속 정책망 3종의 학습 대국 총합입니다. 베타 후보의 24승은 정식 Sedol과 수당 15초, 16개 초기 배치에서 선후공을 바꿔 진행한 32판 기준입니다.
 - [Hugging Face](https://huggingface.co/imTak) 공개 모델 6종과 데이터셋 2종의 누적 다운로드를 각각 합산했습니다. GitHub Releases에서는 Pawfficer의 DMG·ZIP과 GPU Monitor의 ZIP 파일만 합산했습니다. 두 플랫폼 모두 고유 이용자 수를 뜻하지 않습니다.
 - 국내 특허의 출원번호, 발명 명칭, 공동발명자와 출원일을 출원번호통지서에서 확인했습니다. 영문 제목은 한국어 명칭을 번역했습니다. 통지서 원문은 포함하지 않습니다.
-- CV와 본인 설명에 따라 MINES Lab의 StarGAN-TA 및 Diff-SVC × DiffWave, UTL Lab의 PromptStyler 재현 및 StyleFusion 원고 작업을 구분했습니다. 제출 후 철회한 StyleFusion은 연구 이력에만 포함했습니다.
+- CV와 본인 설명에 따라 MINES Lab의 StarGAN-TA 및 Diff-SVC × DiffWave, UTL Lab의 PromptStyler 재현 및 StyleFusion 원고 작업을 구분했습니다. StyleFusion은 UTL 학부연구생 활동으로 소개했습니다.
 
 ## STABLE evidence (2026.10.22)
 

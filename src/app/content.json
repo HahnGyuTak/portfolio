@@ -179,40 +179,6 @@
       ]
     },
     {
-      "id": "mllm-image-edit",
-      "name": "MLLM Image Edit",
-      "nameEn": "MLLM Image Edit",
-      "category": "development",
-      "kicker": "VISION-LANGUAGE · IMAGE EDITING",
-      "subtitle": "자연어로 대상을 선택하는 대화형 이미지 편집",
-      "period": "2026.04–06",
-      "role": "시각언어 모델·이미지 편집 모델 통합 · Gradio 시연 · 웹 UI와 추론 API 연결",
-      "summary": "한국어 요청으로 이미지의 편집 대상을 찾고, 마스크와 프롬프트를 확인한 뒤 선택한 영역을 수정하는 데모를 구현했습니다.",
-      "problem": "대화에서 수정할 객체와 수정 의도를 구분하고, 편집 범위를 사용자가 확인할 수 있어야 했습니다.",
-      "contributions": [
-        "Qwen2.5-VL로 요청을 객체 라벨과 편집 의도로 해석하고, Grounding DINO와 EfficientSAM으로 대상 상자와 마스크를 생성했습니다.",
-        "마스크 오버레이와 SD3 인페인팅 프롬프트를 제시하고, 사용자가 승인할 때 해당 영역을 편집하도록 대화 흐름을 만들었습니다.",
-        "Gradio와 웹 UI에 공통 대화 로직을 연결하고, GPU에서 실행되는 FastAPI 추론 서버로 모델 호출을 분리했습니다."
-      ],
-      "outcome": "실행 가능한 Gradio 데모와 모델 통합 코드를 GitHub에 공개하고 웹 UI를 Cloudflare Pages에 배포했습니다. 웹 편집에는 별도로 실행 중인 GPU 추론 서버가 필요합니다.",
-      "tags": [
-        "Qwen2.5-VL",
-        "Segmentation",
-        "SD3 Inpaint"
-      ],
-      "links": [
-        {
-          "label": "코드·실행 방법",
-          "url": "https://github.com/HahnGyuTak/DL-project"
-        },
-        {
-          "label": "웹 UI",
-          "url": "https://model-dock.pages.dev/chatbot",
-          "showLabel": true
-        }
-      ]
-    },
-    {
       "id": "pawfficer",
       "name": "Pawfficer",
       "nameEn": "Pawfficer",
@@ -556,14 +522,49 @@
       "organization": "고려대학교 UTL Lab",
       "role": "학부연구생",
       "period": "2024.05–2025.01",
-      "topic": "CLIP 기반 제로샷 도메인 일반화를 위한 PromptStyler 재현 · 확산 모델로 합성 이미지의 다양성을 높이는 StyleFusion 연구 및 원고 작성 참여(제출 후 철회)"
+      "topic": "CLIP 기반 제로샷 도메인 일반화 · PromptStyler 재현 및 StyleFusion 합성 데이터 연구",
+      "school": "고려대학교",
+      "overview": "학습할 때 보지 못한 화풍에서도 CLIP이 같은 물체를 알아볼 수 있는지 연구했습니다. 화풍을 다양하게 바꿔도 생성 이미지에 요청한 대상이 남는지, 그렇게 만든 데이터가 실제 이미지 분류에 도움이 되는지 따로 평가했습니다.",
+      "studies": [
+        {
+          "title": "PromptStyler",
+          "focus": "Zero-shot domain generalization",
+          "body": "PromptStyler를 PyTorch로 재현했습니다. CLIP의 가중치를 고정하고 스타일 토큰만 학습하면서, 스타일 간 차이를 키우는 손실과 클래스의 의미를 보존하는 손실을 함께 적용했습니다. 학습한 스타일과 클래스명을 조합한 텍스트 특징으로 ArcFace 분류기를 학습하고 PACS·VLCS·OfficeHome의 실제 이미지로 평가했습니다.",
+          "finding": "OfficeHome에서 기본 문장 프롬프트와 비교한 결과, ViT-L/14의 분류 정확도는 1.6%p 높았고 ViT-B/16은 0.9%p 낮았습니다.",
+          "code": "https://github.com/HahnGyuTak/PromptStyler"
+        },
+        {
+          "title": "StyleFusion",
+          "focus": "Synthetic data generation",
+          "body": "StyleFusion 공동 연구에서 StyleShot으로 참조 이미지의 스타일 특징을 추출해 군집화했습니다. 군집마다 참조 이미지 한 장, 다섯 장, 전체를 사용해 Textual Inversion 결과를 비교했습니다. OfficeHome과 DomainNet-126에서는 군집 수를 20·40·80개로 바꿔 생성 이미지의 차이를 살폈습니다.",
+          "finding": "유의어로 생성한 이미지 중 원래 클래스명과 CLIP 유사도가 높은 후보를 선별하는 코드를 작성했습니다. VLCS 5개 클래스에 대해 요청한 대상이 실제로 보이는 비율을 직접 집계했습니다. CLIP이 요청한 클래스를 선택한 비율은 직접 집계한 값보다 자동차에서 6.25%p 높았고 사람에서 5%p 낮았습니다. 팀원들과 연구 내용을 StyleFusion 원고로 정리했습니다."
+        }
+      ]
     },
     {
       "lab": "MINES Lab",
       "organization": "세종대학교 MINES Lab",
       "role": "학부연구생",
       "period": "2023.01–12",
-      "topic": "GAN 기반 이미지 생성 · 확산 모델 음성 증강·합성"
+      "topic": "GAN 기반 이미지 생성 · 확산 모델 음성 증강·합성",
+      "school": "세종대학교",
+      "overview": "얼굴 사진 한 장에서 서로 다른 표정을 생성하는 연구와 가수의 음색을 바꾸는 연구를 진행했습니다. 표정 변환에는 기존 모델이 학습한 가중치를 재사용했고, 가창 음성이 부족할 때는 원본에서 추가 학습 데이터를 만들었습니다.",
+      "studies": [
+        {
+          "title": "StarGAN-TA",
+          "focus": "Facial expression generation",
+          "projectId": "stargan-ta",
+          "body": "팀원과 얼굴을 검출하고 잘라 여섯 표정의 학습 데이터를 구성했습니다. 기존 StarGAN은 다섯 가지 얼굴 속성을 입력받아 그대로 쓸 수 없었습니다. 생성기 입력을 8채널에서 9채널로 늘리고 판별기 출력을 여섯 클래스로 바꿨습니다. 새 채널은 기존 속성 세 채널의 가중치 평균으로 초기화하고 나머지 가중치를 유지했습니다.",
+          "finding": "한 사람의 얼굴을 여섯 가지 표정으로 변환하는 모델을 구현하고, 실험 결과를 공동으로 작성해 ICROS 2023 학술대회 논문집에 게재했습니다."
+        },
+        {
+          "title": "Diff-SVC × DiffWave",
+          "focus": "Singing voice conversion",
+          "projectId": "diff-svc",
+          "body": "가수별 녹음을 분할하고 HuBERT 특징과 기본주파수(F0)를 멜스펙트로그램의 시간축에 맞췄습니다. 샘플이 부족한 가수는 원본의 멜스펙트로그램을 DiffWave에 입력해 음성을 추가로 생성했습니다. 목표 음색을 고정한 뒤 원본만 사용한 경우와 증강 음성을 함께 사용한 경우의 Diff-SVC 변환 결과를 비교했습니다.",
+          "finding": "변환한 보컬 조각과 무음 구간을 원곡의 시간에 맞춰 이어 붙이고 반주와 다시 합쳤습니다. 팀원들과 모델을 서버 및 iOS 앱에 연결해 곡 전체의 가창 음색을 바꾸는 프로그램을 완성했습니다."
+        }
+      ]
     }
   ],
   "submission": {

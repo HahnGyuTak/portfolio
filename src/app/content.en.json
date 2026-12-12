@@ -179,40 +179,6 @@
       ]
     },
     {
-      "id": "mllm-image-edit",
-      "name": "MLLM Image Edit",
-      "nameEn": "MLLM Image Edit",
-      "category": "development",
-      "kicker": "VISION-LANGUAGE · IMAGE EDITING",
-      "subtitle": "Conversational, object-level image editing",
-      "period": "Apr–Jun 2026",
-      "role": "Model integration · Gradio demo · web UI and inference API",
-      "summary": "I built a demo that locates an object from a Korean editing request, lets the user review the mask and prompt, and edits the selected region.",
-      "problem": "The system needed to distinguish the object to edit from the intended change and show the proposed edit region before generation.",
-      "contributions": [
-        "I used Qwen2.5-VL to parse Korean requests into object labels and edit intent, then connected Grounding DINO and EfficientSAM to generate boxes and masks.",
-        "I built a conversation flow that presents the mask overlay and SD3 Inpaint prompt for approval before editing the selected region.",
-        "I shared the dialog logic between Gradio and the web UI and moved model calls to a FastAPI service running on a GPU."
-      ],
-      "outcome": "I published the Gradio demo and integration code on GitHub and deployed the web UI to Cloudflare Pages. Web editing requires a running GPU inference server.",
-      "tags": [
-        "Qwen2.5-VL",
-        "Segmentation",
-        "SD3 Inpaint"
-      ],
-      "links": [
-        {
-          "label": "Source and instructions",
-          "url": "https://github.com/HahnGyuTak/DL-project"
-        },
-        {
-          "label": "Web UI",
-          "url": "https://model-dock.pages.dev/chatbot",
-          "showLabel": true
-        }
-      ]
-    },
-    {
       "id": "pawfficer",
       "name": "Pawfficer",
       "nameEn": "Pawfficer",
@@ -574,14 +540,49 @@
       "organization": "UTL Lab, Korea University",
       "role": "Undergraduate Researcher",
       "period": "2024.05–2025.01",
-      "topic": "Reproduced PromptStyler to study zero-shot domain generalization with CLIP. Contributed to StyleFusion, a manuscript on diversifying synthetic images with diffusion models (submission withdrawn)."
+      "topic": "Zero-shot domain generalization with CLIP · PromptStyler reproduction and StyleFusion synthetic data research",
+      "school": "Korea University",
+      "overview": "I studied whether CLIP could recognize objects in visual styles it had never seen during training. I tested whether generated images retained the requested object and whether training with them helped classify real images.",
+      "studies": [
+        {
+          "title": "PromptStyler",
+          "focus": "Zero-shot domain generalization",
+          "body": "I reproduced PromptStyler in PyTorch, freezing CLIP and training only the style tokens. I balanced style diversity against preservation of class meaning, then trained an ArcFace classifier on the resulting text features. I evaluated it on real images from PACS, VLCS and OfficeHome.",
+          "finding": "On OfficeHome, PromptStyler beat the standard text prompt by 1.6 percentage points with ViT-L/14 but trailed it by 0.9 points with ViT-B/16.",
+          "code": "https://github.com/HahnGyuTak/PromptStyler"
+        },
+        {
+          "title": "StyleFusion",
+          "focus": "Synthetic data generation",
+          "body": "For our StyleFusion study, I grouped reference images by visual style using StyleShot features. I compared Textual Inversion results using one image, five images or the entire group. I also tested 20, 40 and 80 style clusters on OfficeHome and DomainNet-126.",
+          "finding": "I wrote code to rank images generated from synonyms by their CLIP similarity to the original class name. For five VLCS classes, I compared CLIP’s predictions with my own visual counts. For cars, CLIP selected the requested class 6.25 percentage points more often than I counted it as present. For people, the difference was 5 points in the opposite direction. I contributed to the StyleFusion manuscript with the team."
+        }
+      ]
     },
     {
       "lab": "MINES Lab",
       "organization": "MINES Lab, Sejong University",
       "role": "Undergraduate Researcher",
       "period": "2023.01–12",
-      "topic": "GAN-based image generation · Diffusion-based audio augmentation & synthesis"
+      "topic": "GAN-based image generation · Diffusion-based audio augmentation & synthesis",
+      "school": "Sejong University",
+      "overview": "I worked on two ways to reuse limited training data. For facial expressions, we adapted an existing image generator. For singing voice conversion, I generated extra recordings for singers with few samples.",
+      "studies": [
+        {
+          "title": "StarGAN-TA",
+          "focus": "Facial expression generation",
+          "projectId": "stargan-ta",
+          "body": "My co-authors and I prepared face crops for six expressions. The pretrained StarGAN expected five facial attributes, so we expanded the generator input from eight to nine channels and changed the discriminator to predict six classes. We initialized the new channel with the mean of three pretrained attribute channels and retained the remaining weights.",
+          "finding": "We built a model that generates six expressions from a single face and co-authored a paper published in the ICROS 2023 proceedings."
+        },
+        {
+          "title": "Diff-SVC × DiffWave",
+          "focus": "Singing voice conversion",
+          "projectId": "diff-svc",
+          "body": "I segmented recordings by singer and aligned HuBERT features and pitch with mel spectrogram frames. For singers with few recordings, I used DiffWave to synthesize samples from the original spectrograms. I compared Diff-SVC models trained with and without the extra samples for the same target voice.",
+          "finding": "I restored the timing of the converted vocal segments and mixed them back with the accompaniment. Our team connected the models to a server and an iOS app to convert full songs."
+        }
+      ]
     }
   ],
   "submission": {

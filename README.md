@@ -1,6 +1,6 @@
 # Gyutak Hahn · Personal Portfolio
 
-한규탁의 AI 연구·개발 포트폴리오입니다. 프로필, 16개 R&D 카드, 연구·학력·논문·특허 출원·수상, 연락처를 담았습니다.
+한규탁의 AI 연구·개발 포트폴리오입니다. 프로필, 15개 R&D 카드와 학부 연구실별 섹션, 연구·학력·논문·특허 출원·수상, 연락처를 담았습니다.
 
 - 포트폴리오: https://hahngyutak.github.io/portfolio/
 - English: https://hahngyutak.github.io/portfolio/?lang=en
@@ -67,7 +67,7 @@ pnpm preview     # dist/ 결과 확인
 
 - V2는 Figtree와 Noto Sans KR, 원본 앱 캡처, 별도 Publications와 Toolkit 섹션을 사용합니다.
 - V1은 CodePen의 하단 시작 → 상단 고정 내비게이션과 현재 섹션 밑줄 이동을 사용합니다.
-- 전체 16개 R&D 카드, All / Research / Development 필터, Focus 태그와 사이트별 링크 아이콘
+- 전체 15개 R&D 카드와 학부 연구실별 섹션, All / Research / Development 필터, Focus 태그와 사이트별 링크 아이콘
 - 네이티브 `<dialog>` 기반 상세, 키보드 포커스 관리, 딥 링크
 - 외부 서비스 키·로그인·추적 스크립트 없는 정적 사이트
 - V1은 `Century Gothic, Lato, sans-serif` 글꼴, 회색 배경, 넓은 제목 자간, 70px 메뉴와 파란 밑줄을 사용합니다.
@@ -80,11 +80,11 @@ Motion for React의 스프링으로 메뉴 밑줄의 위치·너비, 필터 밑�
 
 퇴장 중인 카드는 `inert`로 클릭·탭을 차단하고, 모달은 퇴장이 끝날 때까지 네이티브 포커스 트랩과 스크롤 잠금을 유지한 뒤 열었던 버튼으로 포커스를 돌려줍니다. 리사이즈 시 메뉴 밑줄을 다시 측정하고, 휠·터치·스크롤 키 입력은 자동 스크롤을 중단합니다. `prefers-reduced-motion`에서는 이동·축소·페이드 없이 즉시 전환합니다.
 
-PromptStyler는 본인 요청에 따라 프로젝트 목록과 이력서의 개별 프로젝트 항목에서 제외했습니다. 기존 자료는 추후 학부연구생 경험 작성용으로 보존하며, 연구실 소속 이력은 유지합니다.
+PromptStyler는 본인 요청에 따라 프로젝트 목록과 이력서의 개별 프로젝트 항목에서 제외했습니다. UTL Lab의 연구 활동으로 소개합니다.
 
 ## STABLE 연구 및 R&D (2026.10.22)
 
 - STABLE을 제1저자 연구로 추가하고 카드·상세·논문 목록·이력서에 **ICASSP 2027 · Under Review** 상태를 명시했습니다.
-- R&D 섹션: All 9 / Research 3 / Development 6. 기존 `#projects`와 `?project=` 주소는 유지합니다.
+- R&D 섹션: All 15 / Research 3 / Development 12. 기존 `#projects`와 `?project=` 주소는 유지합니다.
 - 논문 결과는 제출 원고에 근거하며, 제공 코드에서 전체 실험을 다시 실행해 검증한 결과가 아닙니다.
 - 공개 코드·논문 URL이 제공되지 않아 링크를 추측하지 않았습니다.

@@ -33,7 +33,6 @@ export const projectOrder = [
   "gpu-monitor",
   "pawfficer",
   "conference-countdown",
-  "mllm-image-edit",
   "souf",
   "writenow",
   "rested",
