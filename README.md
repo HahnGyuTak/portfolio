@@ -2,9 +2,9 @@
 
 한규탁의 AI 연구·개발 포트폴리오입니다. 프로필, 15개 R&D 카드와 학부 연구실별 섹션, 연구·학력·논문·특허 출원·수상, 연락처를 담았습니다.
 
-- 포트폴리오: https://hahngyutak.github.io/portfolio/
+- 포트폴리오 (V1 기본): https://hahngyutak.github.io/portfolio/
 - English: https://hahngyutak.github.io/portfolio/?lang=en
-- V1: https://hahngyutak.github.io/portfolio/?v=1
+- V2: https://hahngyutak.github.io/portfolio/?v=2
 - 논문 블로그: https://hahngyutak.github.io/ (별도 저장소로 운영)
 
 ## 배포
@@ -63,7 +63,7 @@ pnpm preview     # dist/ 결과 확인
 
 ## 구조와 동작
 
-기본 디자인은 V2입니다. 언어 버튼 옆에서 디자인을 바꿀 수 있고 `?v=1`로 V1 주소를 공유할 수 있습니다. 버전을 바꿀 때 언어, 필터, 열린 상세를 유지합니다. 예를 들어 `?v=1&lang=en&project=mote`는 V1 영어 Mote 상세를 엽니다.
+기본 디자인은 V1입니다. 기존 `?v=1` 링크도 V1으로 열립니다. 언어 버튼 옆에서 디자인을 바꿀 수 있고 `?v=2`로 V2 주소를 공유할 수 있습니다. 버전을 바꿀 때 언어, 필터, 열린 상세를 유지합니다. 예를 들어 `?v=2&lang=en&project=mote`는 V2 영어 Mote 상세를 엽니다.
 
 - V2는 Figtree와 Noto Sans KR, 원본 앱 캡처, 별도 Publications와 Toolkit 섹션을 사용합니다.
 - V1은 CodePen의 하단 시작 → 상단 고정 내비게이션과 현재 섹션 밑줄 이동을 사용합니다.

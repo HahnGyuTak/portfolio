@@ -37,7 +37,7 @@ const v2Sections = [
 ];
 
 type Version = 1 | 2;
-const readVersion = (): Version => new URLSearchParams(location.search).get("v") === "1" ? 1 : 2;
+const readVersion = (): Version => new URLSearchParams(location.search).get("v") === "2" ? 2 : 1;
 
 function projectReturn() {
   const from = history.state?.portfolioProjectFrom;
@@ -120,7 +120,7 @@ export default function App() {
   const toggleVersion = () => {
     restoreVersionFocus.current = !!document.activeElement?.matches(".version-switch");
     const url = new URL(location.href);
-    if (nextVersion === 1) url.searchParams.set("v", "1");
+    if (nextVersion === 2) url.searchParams.set("v", "2");
     else url.searchParams.delete("v");
     history.replaceState(history.state, "", url);
     dialogReturn.current = projectReturn();
