@@ -224,7 +224,7 @@
         "I replayed 2,189 human wins against the top bots and extracted 46,288 player decisions. I then trained three new policies over a combined 480,000 games of self-play and matches against fixed opponents.",
         "A private beta model won 24 of 32 games (75%) against the production Sedol bot. The bots swapped sides across 16 starting positions with 15 seconds per move each."
       ],
-      "outcome": "The game reached 10,000+ installs across the App Store and Google Play. Over 30 days (November 12–December 11, 2026), players completed 21,252 recorded matches: 14,702 online matches, including those with AI players, and 6,550 separate games against the Sedol AI.",
+      "outcome": "The game reached 10,000+ installs across the App Store and Google Play. Google Play recorded 6,005 first-time installers as of December 29, 2026. From December 1 to 30, players completed 22,825 recorded matches, including 17,851 online matches and 4,974 separate games against the Sedol AI.",
       "tags": [
         "PPO",
         "Game AI",
@@ -253,14 +253,18 @@
       "highlights": [
         {
           "value": "10,000+",
-          "label": "iOS & Android installs"
+          "label": "Installs across both stores (Dec 12)"
         },
         {
-          "value": "21,252",
+          "value": "6,005",
+          "label": "Google Play first-time installers (Dec 29)"
+        },
+        {
+          "value": "22,825",
           "label": "AI & online matches in 30 days"
         }
       ],
-      "highlightsNote": "Nov 12 – Dec 11, 2026 · Recorded completions"
+      "highlightsNote": "Dec 1–30, 2026 (KST) · Recorded completions"
     },
     {
       "id": "stable",
