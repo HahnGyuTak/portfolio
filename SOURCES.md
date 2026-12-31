@@ -82,7 +82,7 @@ OfficeHome 분류 정확도는 UTL 재현 실험표의 직접 측정 행에서 �
 
 ## 2026.12.31 벽바둑 운영 지표
 
-- 2026.12.29 기준 App Store Connect 누적 기간의 최초 다운로드 3,818건과 Google Play Console 출시 이후 누적 사용자 획득(새 사용자) 6,005명을 합산해 9,823건으로 표기했습니다. 스토어별 최초 획득을 합한 값이며 플랫폼을 넘나드는 이용자는 각 스토어에서 집계됩니다. 기존 1만 건 이상 표기는 2026.12.12 정리 당시 개발자 제공 수치였습니다.
+- 2026.12.29 기준 App Store Connect의 전체 다운로드 4,256건과 Google Play Console의 월별 설치 이벤트 합계 6,835건을 더하면 11,091건입니다. 포트폴리오와 웹 CV에는 이를 1.1만 건(영문 11K)으로 표시합니다. Apple의 전체 다운로드는 최초 다운로드와 재다운로드를 포함하고, Play의 설치 이벤트는 최초 설치와 재설치를 포함합니다. [Apple 지표 정의](https://developer.apple.com/help/app-store-connect-analytics/reference/metrics-definitions) · [Google Play 지표 정의](https://support.google.com/googleplay/android-developer/answer/139628?hl=ko)
 - 운영 관측실의 2026.12.01–12.30 KST 완료일 자료 30일을 집계했습니다. 사람 간 온라인 3,748판과 AI 참여 온라인 14,103판을 더한 17,851판에 별도 업로드된 일반 Sedol 완료 4,974판을 합해 총 22,825판입니다. 온라인 합계는 보드 유형별 완료 수의 합과 일치했습니다. 업로드가 늦을 경우 Sedol 완료일 수치는 달라질 수 있습니다.
 
 ## 2026.12.12 갱신 근거
